@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prompts Unificados - Nodos n8n</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .main-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+            margin-bottom: 40px;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            font-weight: 300;
+        }
+
+        .header.secondary {
+            background: linear-gradient(135deg, #4a5568 0%, #2d3748 100%);
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        .prompt-box {
+            background: #f8f9fa;
+            border-left: 5px solid #667eea;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .secondary .prompt-box {
+            border-left: 5px solid #27ae60;
+        }
+
+        .prompt-text {
+            line-height: 1.8;
+            color: #34495e;
+            font-size: 1.1rem;
+        }
+
+        .code-block {
+            background: #2d3748;
+            color: #e2e8f0;
+            padding: 25px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            margin: 20px 0;
+            overflow-x: auto;
+            border: 1px solid #4a5568;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .code-block code {
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .comment {
+            color: #a0aec0;
+            font-style: italic;
+        }
+
+        .inline-code {
+            background: #e2e8f0;
+            color: #2d3748;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+        }
+
+        .products-list {
+            margin: 15px 0;
+            padding-left: 20px;
+        }
+
+        .products-list li {
+            margin: 8px 0;
+            font-size: 1.1rem;
+        }
+
+        .highlight {
+            background: #fff3cd;
+            padding: 15px;
+            border-left: 4px solid #ffc107;
+            border-radius: 5px;
+            margin: 15px 0;
+            color: #856404;
+        }
+
+        .main-title {
+            text-align: center;
+            color: white;
+            font-size: 3rem;
+            font-weight: 300;
+            margin-bottom: 40px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        @media (max-width: 768px) {
+            .main-title {
+                font-size: 2.5rem;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .content {
+                padding: 20px;
+            }
+            
+            .prompt-box {
+                padding: 20px;
+            }
+
+            .code-block {
+                padding: 15px;
+                font-size: 0.85rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="main-container">
+        <h1 class="main-title">Prompts para Nodos n8n</h1>
+        
+        <!-- PRIMER PROMPT: PROCESAR RESPUESTA IA -->
+        <div class="container">
+            <div class="header">
+                <h1>Prompt ChatGPT — Nodo Procesar Respuesta IA</h1>
+            </div>
+
+            <div class="content">
+                <div class="prompt-box">
+                    <div class="prompt-text">
+                        Modifica el siguiente bloque de código en JavaScript usado en un nodo <span class="inline-code">Function</span> en n8n. El objetivo es procesar la salida de una IA y validar productos permitidos según catálogo.<br><br>
+                        
+                        <strong>1. Reemplaza los productos permitidos actuales por solo estos dos:</strong><br>
+                        <ul class="products-list">
+                            <li>Producto 1: <span class="inline-code">{{NOMBRE_PRODUCTO_1}}</span></li>
+                            <li>Producto 2: <span class="inline-code">{{NOMBRE_PRODUCTO_2}}</span></li>
+                        </ul>
+                        
+                        <strong>2. Reemplaza también los alias o sinónimos usados para identificar esos productos. Usa esta lista:</strong><br>
+                        <ul class="products-list">
+                            <li><span class="inline-code">{{NOMBRE_PRODUCTO_1}}</span>: <span class="inline-code">{{alias1}}, {{alias2}}, {{alias3}}, ...</span></li>
+                            <li><span class="inline-code">{{NOMBRE_PRODUCTO_2}}</span>: <span class="inline-code">{{alias1}}, {{alias2}}, {{alias3}}, ...</span></li>
+                        </ul>
+                        
+                        <div class="highlight">
+                            <strong>Importante:</strong> no se deben aceptar más de dos productos permitidos en total. Asegúrate de mantener esta restricción.
+                        </div>
+                        
+                        <strong>3. Mantén toda la lógica del código original:</strong><br>
+                        <ul class="products-list">
+                            <li>Validar que el producto esté dentro de los permitidos</li>
+                            <li>Si no está, dejar <span class="inline-code">producto = null</span> y marcar error</li>
+                            <li>Detectar y extraer el correo electrónico desde el campo correspondiente o desde las notas</li>
+                            <li>Limpiar las notas quitando el correo y frases típicas</li>
+                            <li>Convertir cantidad y plazo de entrega a número</li>
+                            <li>Devolver un JSON final limpio y estructurado, compatible con el flujo original</li>
+                        </ul>
+                        
+                        <strong>Aquí está el código original a modificar:</strong><br><br>
+                        
+                        <div class="code-block">
+                            <code>
+<span class="comment">// [Pega aquí el código del nodo PROCESAR RESPUESTA IA]</span>
+                            </code>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SEGUNDO PROMPT: CALCULAR VALORES -->
+        <div class="container secondary">
+            <div class="header secondary">
+                <h1>Prompt Universal — Nodo CALCULAR VALORES</h1>
+            </div>
+
+            <div class="content">
+                <div class="prompt-box">
+                    <div class="prompt-text">
+                        <strong>Eres experto en automatización con n8n.</strong><br><br>
+                        
+                        Ayúdame a modificar el siguiente código JavaScript para un nodo <span class="inline-code">code</span> llamado <span class="inline-code">CALCULAR VALORES</span>, que se utiliza en un agente de cotizaciones.<br><br>
+                        
+                        Este nodo solo debe aceptar <strong>dos productos permitidos</strong>, que se configuran abajo junto con sus alias, y aplicar una lógica comercial predefinida (márgenes, descuentos, impuestos, etc.).<br><br>
+                        
+                        <strong>Reemplaza en el código base lo siguiente:</strong><br><br>
+                        
+                        <strong>1. Productos permitidos:</strong><br>
+                        <ul class="products-list">
+                            <li>Producto 1: <span class="inline-code">{{NOMBRE_PRODUCTO_1}}</span></li>
+                            <li>Producto 2: <span class="inline-code">{{NOMBRE_PRODUCTO_2}}</span></li>
+                        </ul>
+                        
+                        <strong>2. Alias por producto:</strong><br>
+                        <ul class="products-list">
+                            <li><strong>{{NOMBRE_PRODUCTO_1}}:</strong> <span class="inline-code">{{alias1}}, {{alias2}}, {{alias3}}, ...</span></li>
+                            <li><strong>{{NOMBRE_PRODUCTO_2}}:</strong> <span class="inline-code">{{alias1}}, {{alias2}}, {{alias3}}, ...</span></li>
+                        </ul>
+                        
+                        <strong>3. Parámetros comerciales (NO modificar en esta versión):</strong><br>
+                        <ul class="products-list">
+                            <li><strong>Margen comercial:</strong> <span class="inline-code">35%</span></li>
+                            <li><strong>Impuesto:</strong> <span class="inline-code">19%</span></li>
+                            <li><strong>Descuento por cantidad:</strong>
+                                <ul style="margin-left: 20px; margin-top: 5px;">
+                                    <li>100 unidades: <span class="inline-code">5%</span></li>
+                                    <li>200 unidades: <span class="inline-code">8%</span></li>
+                                </ul>
+                            </li>
+                            <li><strong>Moneda:</strong> <span class="inline-code">USD</span></li>
+                            <li><strong>Validez de la oferta:</strong> <span class="inline-code">30 días</span> (si no se especifica otro valor)</li>
+                        </ul>
+                        
+                        <strong>4. Lógica esperada del nodo:</strong><br>
+                        <ul class="products-list">
+                            <li>Valida que el producto esté dentro de los permitidos.</li>
+                            <li>Calcula el precio unitario con margen y descuentos aplicados.</li>
+                            <li>Aplica el impuesto.</li>
+                            <li>Genera los siguientes campos de salida: <span class="inline-code">precio_unitario</span>, <span class="inline-code">subtotal</span>, <span class="inline-code">iva</span>, <span class="inline-code">total</span>, <span class="inline-code">resumen</span>, <span class="inline-code">cliente</span>, <span class="inline-code">imagen_producto</span>, etc.</li>
+                            <li>Incluye <span class="inline-code">_display</span> con los valores ya formateados para PDF.</li>
+                            <li>Si faltan valores críticos como <span class="inline-code">precio_unitario_base</span>, <span class="inline-code">cantidad</span> o <span class="inline-code">impuesto_pct</span>, lanza un error claro.</li>
+                        </ul>
+                        
+                        <div class="highlight">
+                            <strong>Además, genera un campo <span class="inline-code">id</span> con un identificador único para la cotización, usando la siguiente lógica:</strong><br>
+                            <span class="inline-code">const id = `COT-${Date.now()}`;</span>
+                        </div>
+                        
+                        Aquí está el código base a modificar (pégalo debajo de este prompt):<br><br>
+                        
+                        <div class="code-block">
+                            <code>
+<span class="comment">// [Pega aquí el código del nodo CALCULAR VALORES original]</span>
+                            </code>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
